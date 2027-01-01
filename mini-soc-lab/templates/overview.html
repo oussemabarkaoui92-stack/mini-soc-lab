@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Home SOC Overview{% endblock %}
+
+{% block content %}
+
+<section class="overview-cards">
+
+    <div class="card success-card">
+        <div class="card-title">🟢 Successful Logins</div>
+        <div class="card-number">{{ success }}</div>
+    </div>
+
+    <div class="card failed-card">
+        <div class="card-title">🔴 Failed Logins</div>
+        <div class="card-number">{{ failed }}</div>
+    </div>
+
+    <div class="card alert-card">
+        <div class="card-title">⚠️ Active Alerts</div>
+        <div class="card-number">{{ alerts_count }}</div>
+    </div>
+
+    <div class="card attacker-card">
+        <div class="card-title">🚨 Top Attacker</div>
+        <div class="card-ip">{{ top_attacker }}</div>
+    </div>
+
+</section>
+
+<section class="security-overview">
+
+    <div class="security-box">
+        <span class="security-title">Global Security Status</span>
+        <div class="security-status">{{ security_status }}</div>
+    </div>
+
+    <div class="security-box">
+        <span class="security-title">Total Logs</span>
+        <div class="security-number">{{ total_logs }}</div>
+    </div>
+
+    <div class="security-box">
+        <span class="security-title">Successful Logins</span>
+        <div class="security-number">{{ success }}</div>
+    </div>
+
+    <div class="security-box">
+        <span class="security-title">Failed Logins</span>
+        <div class="security-number">{{ failed }}</div>
+    </div>
+
+</section>
+
+<section class="chart-container">
+    <h2>📊 Login Statistics</h2>
+    <canvas id="overviewChart" data-success="{{ success }}" data-failed="{{ failed }}"></canvas>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+    const overviewChartElement = document.getElementById("overviewChart");
+    if (overviewChartElement) {
+        const successLogins = Number(overviewChartElement.dataset.success) || 0;
+        const failedLogins = Number(overviewChartElement.dataset.failed) || 0;
+        new Chart(overviewChartElement, {
+            type: "pie",
+            data: {
+                labels: [
+                    "Successful Logins",
+                    "Failed Logins"
+                ],
+                datasets: [{
+                    data: [
+                        successLogins,
+                        failedLogins
+                    ],
+                    backgroundColor: [
+                        "#22c55e",
+                        "#ef4444"
+                    ],
+                    borderColor: "#0f172a",
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "bottom",
+                        labels: {
+                            color: "white",
+                            font: {
+                                size: 14
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+{% endblock %}

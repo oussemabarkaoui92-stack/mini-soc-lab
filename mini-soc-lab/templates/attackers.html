@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Attackers{% endblock %}
+
+{% block content %}
+
+<h2>🎯 Attackers</h2>
+
+<table class="attackers-table">
+    <tr>
+        <th>IP Address</th>
+        <th>Failed Attempts</th>
+        <th>Last Activity</th>
+        <th>Risk Level</th>
+    </tr>
+
+    {% if attackers %}
+        {% for attacker in attackers %}
+        <tr>
+            <td>{{ attacker.ip }}</td>
+            <td>{{ attacker.attempts }}</td>
+            <td>{{ attacker.last_attempt }}</td>
+            <td class="risk">{{ attacker.risk }}</td>
+        </tr>
+        {% endfor %}
+    {% else %}
+        <tr>
+            <td colspan="4">🟢 No attacker data available.</td>
+        </tr>
+    {% endif %}
+</table>
+
+{% endblock %}

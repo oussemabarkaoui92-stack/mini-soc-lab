@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+
+<h2>📈 Reports</h2>
+
+<section class="security-overview">
+    <div class="security-box">
+        <span class="security-title">Total Logs</span>
+        <div class="security-number">{{ total_logs }}</div>
+    </div>
+    <div class="security-box">
+        <span class="security-title">Successful Logins</span>
+        <div class="security-number">{{ success }}</div>
+    </div>
+    <div class="security-box">
+        <span class="security-title">Failed Logins</span>
+        <div class="security-number">{{ failed }}</div>
+    </div>
+    <div class="security-box">
+        <span class="security-title">Active Alerts</span>
+        <div class="security-number">{{ alerts_count }}</div>
+    </div>
+</section>
+
+<div class="actions">
+    <a href="/export">
+        <button class="export-button">📥 Export Logs CSV</button>
+    </a>
+</div>
+
+<p>This page reuses the existing CSV export system.</p>
+
+{% endblock %}

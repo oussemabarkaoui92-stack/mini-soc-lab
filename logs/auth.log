@@ -1,0 +1,6 @@
+Jul 05 14:30:10 ubuntu sshd[1024]: Accepted password for admin from 192.168.1.10
+Jul 05 14:35:55 ubuntu sshd[1055]: Failed password for root from 192.168.1.20
+Jul 05 14:36:00 ubuntu sshd[1056]: Failed password for root from 192.168.1.20
+Jul 05 14:36:05 ubuntu sshd[1057]: Failed password for root from 192.168.1.20
+Jul 05 14:36:10 ubuntu sshd[1058]: Failed password for root from 192.168.1.20
+Jul 05 14:40:20 ubuntu sshd[1100]: Failed password for user from 192.168.1.30

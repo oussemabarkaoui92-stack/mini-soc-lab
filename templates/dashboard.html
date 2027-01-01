@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mini SOC Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="header">
+
+        <div>
+
+            <h1>🛡️ Mini SOC Dashboard</h1>
+
+            <p>
+                Security Operations Center
+                Monitoring Platform
+            </p>
+
+        </div>
+
+        <div class="live-status">
+
+            <span class="live-dot"></span>
+
+            LIVE
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         STATISTICS CARDS
+    ========================== -->
+
+    <section class="cards">
+
+
+        <div class="card success-card">
+
+            <div class="card-title">
+                🟢 Successful Logins
+            </div>
+
+            <div class="card-number">
+                {{ success }}
+            </div>
+
+        </div>
+
+
+        <div class="card failed-card">
+
+            <div class="card-title">
+                🔴 Failed Logins
+            </div>
+
+            <div class="card-number">
+                {{ failed }}
+            </div>
+
+        </div>
+
+
+        <div class="card attacker-card">
+
+            <div class="card-title">
+                🚨 Top Attacker
+            </div>
+
+            <div class="card-ip">
+                {{ top_attacker }}
+            </div>
+
+        </div>
+
+
+        <div class="card alert-card">
+
+            <div class="card-title">
+                ⚠️ Alerts
+            </div>
+
+            <div class="card-number">
+                {{ alerts_count }}
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================
+         SECURITY OVERVIEW
+    ========================== -->
+
+    <h2>🛡️ Security Overview</h2>
+
+
+    <section class="security-overview">
+
+
+        <div class="security-box">
+
+            <span class="security-title">
+                Current Security Status
+            </span>
+
+            <div class="security-status">
+                {{ security_status }}
+            </div>
+
+        </div>
+
+
+        <div class="security-box">
+
+            <span class="security-title">
+                🚨 Total Alerts
+            </span>
+
+            <div class="security-number">
+                {{ alerts_count }}
+            </div>
+
+        </div>
+
+
+        <div class="security-box">
+
+            <span class="security-title">
+                🔴 Failed Logins
+            </span>
+
+            <div class="security-number">
+                {{ failed }}
+            </div>
+
+        </div>
+
+
+        <div class="security-box">
+
+            <span class="security-title">
+                🚨 Top Attacker
+            </span>
+
+            <div class="security-ip">
+                {{ top_attacker }}
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================
+         EXPORT
+    ========================== -->
+
+    <div class="actions">
+
+        <a href="/export">
+
+            <button class="export-button">
+
+                📥 Export Logs CSV
+
+            </button>
+
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         LOGIN CHART
+    ========================== -->
+
+    <h2>📊 Login Statistics</h2>
+    
+
+
+    <div class="chart-container">
+
+        <canvas id="loginChart" data-success="{{ success }}" data-failed="{{ failed }}"></canvas>
+
+    </div>
+
+
+    <!-- =========================
+         BRUTE FORCE ALERTS
+    ========================== -->
+
+    <h2 class="bruteforce-title">
+
+        ⚠️ Brute Force Alerts
+
+    </h2>
+
+
+    <div class="bruteforce-container">
+
+
+        {% if alerts %}
+
+
+            {% for alert in alerts %}
+
+
+            <div class="bruteforce-alert">
+
+
+                <div class="alert-ip">
+
+                    🚨 Attacker IP:
+
+                    {{ alert[0] }}
+
+                </div>
+
+
+                <div class="alert-info">
+
+                    🔢 Failed Attempts:
+
+                    {{ alert[1] }}
+
+                </div>
+
+
+                <div class="alert-time">
+
+                    🕐 Last Attempt:
+
+                    {{ alert[2] }}
+
+                </div>
+
+
+                <div class="alert-risk">
+
+                    {{ alert[3] }}
+
+                </div>
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <div class="no-bruteforce">
+
+                🟢 No brute force attacks detected.
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- =========================
+         TOP ATTACKERS
+    ========================== -->
+
+    <h2>🚨 Top Attackers</h2>
+
+
+    <table class="attackers-table">
+
+
+        <tr>
+
+            <th>IP Address</th>
+
+            <th>Failed Attempts</th>
+
+            <th>Risk Level</th>
+
+        </tr>
+
+
+        {% if attackers %}
+
+
+            {% for attacker in attackers %}
+
+
+            <tr>
+
+                <td>
+                    {{ attacker[0] }}
+                </td>
+
+                <td>
+                    {{ attacker[1] }}
+                </td>
+
+                <td class="risk">
+                    {{ attacker[2] }}
+                </td>
+
+            </tr>
+
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <tr>
+
+                <td colspan="3">
+
+                    🟢 No attackers detected
+
+                </td>
+
+            </tr>
+
+
+        {% endif %}
+
+
+    </table>
+
+
+    <!-- =========================
+         SEARCH
+    ========================== -->
+
+    <h2>🔍 Search by IP</h2>
+
+<form method="GET" action="/dashboard" class="search-form">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Enter IP Address..."
+        value="{{ search }}"
+    >
+
+    <button type="submit">
+        🔍 Search
+    </button>
+
+    {% if search %}
+
+        <a href="/dashboard" class="clear-search">
+            ✖ Clear
+        </a>
+
+    {% endif %}
+
+</form>
+
+{% if search %}
+
+<p class="search-result">
+
+    🔎 Results for:
+    <strong>{{ search }}</strong>
+
+    — {{ search_count }} result(s)
+
+</p>
+
+{% endif %}
+
+
+    <!-- =========================
+         RECENT EVENTS
+    ========================== -->
+
+    <h2>📋 Recent Events</h2>
+
+
+    <table class="events-table">
+
+
+        <tr>
+
+            <th>IP</th>
+
+            <th>Status</th>
+
+            <th>Date</th>
+
+        </tr>
+
+
+        {% if logs %}
+
+
+            {% for log in logs %}
+
+
+            <tr>
+
+                <td>
+
+                    {{ log["ip"] }}
+
+                </td>
+
+
+                <td>
+
+
+                    {% if log["status"] == "Success" %}
+
+                        <span class="status-success">
+
+                            🟢 Success
+
+                        </span>
+
+
+                    {% else %}
+
+                        <span class="status-failed">
+
+                            🔴 Failed
+
+                        </span>
+
+                    {% endif %}
+
+
+                </td>
+
+
+                <td>
+
+                    {{ log["date"] }}
+
+                </td>
+
+
+            </tr>
+
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <tr>
+
+                <td colspan="3">
+
+                    No logs found.
+
+                </td>
+
+            </tr>
+
+
+        {% endif %}
+
+
+    </table>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        🛡️ Mini SOC Lab
+
+        <span>•</span>
+
+        Flask + SQLite + Chart.js
+
+    </footer>
+
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Home SOC - Systems{% endblock %}
+
+{% block content %}
+
+<h2>Systems Monitoring</h2>
+
+<p>Register and view devices in your Home SOC platform.</p>
+
+<h3>Register a New Device</h3>
+
+{% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST" action="{{ url_for('systems_page') }}">
+
+    <label for="name">Device Name:</label><br>
+    <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="Example: My-PC"
+        required
+    >
+    <br><br>
+
+    <label for="ip">IP Address:</label><br>
+    <input
+        type="text"
+        id="ip"
+        name="ip"
+        placeholder="Example: 192.168.1.20"
+        required
+    >
+    <br><br>
+
+    <label for="role">Device Role:</label><br>
+    <select id="role" name="role">
+        <option value="Workstation">Workstation</option>
+        <option value="Server">Server</option>
+        <option value="Router">Router</option>
+        <option value="Unknown">Unknown</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Register Device</button>
+
+</form>
+
+<hr>
+
+<h3>Registered Devices</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>IP Address</th>
+            <th>Role</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for system in systems %}
+        <tr>
+            <td>{{ system.id }}</td>
+            <td>{{ system.name }}</td>
+            <td>{{ system.ip }}</td>
+            <td>{{ system.role }}</td>
+            <td>{{ system.status }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No devices registered yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p>
+    <strong>Note:</strong>
+    Registration does not mean the device is actively monitored.
+</p>
+
+{% endblock %}

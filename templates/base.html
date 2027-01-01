@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Home SOC Platform{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+
+        <div>
+
+            <h1>🛡️ Home SOC Platform</h1>
+
+            <p>
+                Unified Security Operations Center overview
+            </p>
+
+        </div>
+
+        <div class="live-status">
+
+            <span class="live-dot"></span>
+
+            LIVE
+
+        </div>
+
+    </header>
+
+    <nav class="nav-menu">
+
+        <a class="nav-link" href="/">Overview</a>
+        <a class="nav-link" href="/dashboard">Legacy Dashboard</a>
+        <a class="nav-link" href="/alerts">Alerts</a>
+        <a class="nav-link" href="/attackers">Attackers</a>
+        <a class="nav-link" href="/logs">Logs</a>
+        <a class="nav-link" href="/reports">Reports</a>
+        <a class="nav-link" href="/ai-analyzer">AI Analyzer</a>
+        <a class="nav-link" href="/systems">Systems</a>
+
+    </nav>
+
+    <main class="main-content">
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <footer>
+
+        🛡️ Mini SOC Lab <span>•</span> Flask + SQLite + Chart.js
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>

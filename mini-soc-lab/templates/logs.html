@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Logs{% endblock %}
+
+{% block content %}
+
+<h2>📋 Logs</h2>
+
+<form method="GET" action="/logs" class="search-form">
+    <input type="text" name="search" placeholder="Enter IP Address..." value="{{ search }}">
+    <select name="status">
+        <option value="All" {% if status == 'All' %}selected{% endif %}>All</option>
+        <option value="Success" {% if status == 'Success' %}selected{% endif %}>Success</option>
+        <option value="Failed" {% if status == 'Failed' %}selected{% endif %}>Failed</option>
+    </select>
+    <button type="submit">🔍 Search</button>
+    {% if search %}<a href="/logs" class="clear-search">✖ Clear</a>{% endif %}
+</form>
+
+<table class="events-table">
+    <tr>
+        <th>IP</th>
+        <th>Status</th>
+        <th>Date</th>
+    </tr>
+
+    {% if logs %}
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.ip }}</td>
+            <td>
+                {% if log.status == 'Success' %}
+                    <span class="status-success">🟢 Success</span>
+                {% else %}
+                    <span class="status-failed">🔴 Failed</span>
+                {% endif %}
+            </td>
+            <td>{{ log.date }}</td>
+        </tr>
+        {% endfor %}
+    {% else %}
+        <tr>
+            <td colspan="3">No logs found.</td>
+        </tr>
+    {% endif %}
+</table>
+
+{% if search %}
+<p class="search-result">🔎 Results for: <strong>{{ search }}</strong> — {{ search_count }} result(s)</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Alerts Center{% endblock %}
+
+{% block content %}
+
+<h2>🚨 Alerts Center</h2>
+
+<div class="alerts-grid">
+
+    {% if alerts %}
+
+        {% for alert in alerts %}
+
+        <div class="alert-card">
+
+            <div class="alert-ip">{{ alert.ip }}</div>
+            <div class="alert-field">Attempts: {{ alert.attempts }}</div>
+            <div class="alert-field">Last Attempt: {{ alert.last_attempt }}</div>
+            <div class="alert-field">Risk: {{ alert.risk }}</div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="no-bruteforce">🟢 No brute force alerts detected.</div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
